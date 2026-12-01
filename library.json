@@ -545,6 +545,55 @@
       ]
     },
     {
+      "title": "暮らしで使う かんたんAI教室",
+      "section": "AI講座",
+      "audience": "一般の方へ",
+      "episodes": [
+        {
+          "num": "01",
+          "title": "AIとおしゃべりしよう",
+          "sub": "ChatGPT と Gemini をスマホに入れて、文字と声で話しかけ、写真を見せて聞く",
+          "slides": "materials/kurashi-ai-session01-slides.pdf",
+          "new": true,
+          "text": "materials/kurashi-ai-session01-text.pdf",
+          "videos": [
+            {
+              "url": "https://youtu.be/T0jZO8OliG4",
+              "label": "第1回「AIとおしゃべりしよう」（4分）"
+            }
+          ]
+        },
+        {
+          "num": "02",
+          "title": "AIと年賀状をつくろう",
+          "sub": "ChatGPT で、年賀状のあいさつ文と、ひつじ年の絵を作り、絵にあいさつ文を入れて保存する",
+          "slides": "materials/kurashi-ai-session02-slides.pdf",
+          "new": true,
+          "text": "materials/kurashi-ai-session02-text.pdf",
+          "videos": [
+            {
+              "url": "https://youtu.be/1X8AZZIT-bQ",
+              "label": "第2回「AIと年賀状をつくろう」（3分）"
+            }
+          ]
+        },
+        {
+          "num": "03",
+          "title": "暮らしの相談をしよう",
+          "sub": "ChatGPT で旅行の相談を表と旅行マップの絵にし、Gemini に声で頼んで予定をカレンダーに、道案内を地図に出す",
+          "slides": "materials/kurashi-ai-session03-slides.pdf",
+          "new": true,
+          "text": "materials/kurashi-ai-session03-text.pdf",
+          "videos": [
+            {
+              "url": "https://youtu.be/J3Gl_H5BNJM",
+              "label": "第3回「暮らしの相談をしよう」（3分）"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "title": "パソコンの基礎",
       "section": "スマホ教室てらこ",
       "audience": "教室の生徒さんへ",
