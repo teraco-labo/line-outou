@@ -150,6 +150,21 @@ def section_inner(cs, by_audience=True, sec=""):
                    for a in auds)
 
 
+# 限定動画の棚（2026-12-24・段1）。library.json は公開リポジトリに載るので、動画の題名とリンクはそこに書かない。
+# このMacの中だけのファイルに置き、鍵の段の中（暗号化される students.lock）にだけ入れる。まだ無いときは「準備中」の枠を出す
+# 形：{"items": [{"title": "…", "note": "…", "url": "https://youtu.be/…"}]}
+LIMITED = Path(os.environ.get("LIMITED_VIDEOS_FILE", str(Path.home() / ".config/teraco/library_limited_videos.json")))
+
+
+def limited_html():
+    items = json.loads(LIMITED.read_text(encoding="utf-8")).get("items", []) if LIMITED.exists() else []
+    print(f"限定動画の棚：{len(items)}本" + ("" if items else "（準備中の枠だけ）"))
+    body = "".join(f'<a class="linkbar" href="{e(it["url"])}"{ext(it["url"])}><span class="stitle">{e(it["title"])}</span>'
+                   f'<span class="note">{e(it.get("note"))}</span><span class="go">→</span></a>' for it in items)
+    return ('<details class="cls-acc" data-k="limited-videos" open><summary><span class="cls-name">限定動画</span><span class="cls-chev">▶</span></summary>'
+            f'<div class="cls-body">{body or '<p class="prep">準備中です</p>'}</div></details>')
+
+
 def in_archive(c):
     return bool(c.get("archived"))
 parts, gate = [], ""
@@ -181,9 +196,10 @@ for sec in SECTIONS:
         inner = section_inner([c for c in cs if not c.get("sub")], by_audience=sec != LOCKED, sec=sec) if any(not c.get("sub") for c in cs) else ""
     inner += "".join(f'<p class="sub-h">{e(sb)}</p>' + grp(f"{sec}|{sb}", [c for c in cs if c.get("sub") == sb]) for sb in subs)
     if locked:
+        inner += limited_html()   # 鍵をかけるときだけ入れる（鍵なしで作ると見えてしまうため）
         (ROOT / "students.lock").write_text(lock_text(inner))
         (ROOT / "students-check.lock").write_text(lock_text("teraco-students-ok"))
-        inner = ('<form class="gate" id="gate"><div class="gate-t">番号を入れると開きます</div>'
+        inner = ('<form class="gate" id="gate"><div class="gate-t">今月の番号を入れると開きます</div>'
                  '<div class="row"><input id="pw" type="password" inputmode="numeric" autocomplete="current-password" aria-label="番号">'
                  '<button type="submit" id="go">開く</button></div><div class="msg" id="msg"></div></form><div id="locked"></div>')
     parts.append(section(len(parts) + 1, sec, inner, n_slides(cs), lock=locked))

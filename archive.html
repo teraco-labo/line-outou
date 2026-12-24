@@ -412,7 +412,9 @@ if (false) {
   try { history.scrollRestoration = 'manual'; } catch (_) {}
   if (saved) {
     gate.hidden = true;
-    openWith(saved).catch(() => { ls.del(SK); gate.hidden = false; }).finally(restore);
+    openWith(saved).catch(err => { gate.hidden = false;
+      // 番号が変わったときだけ覚えた番号を忘れる（電波が悪いだけのときは消さない。2026-12-24）
+      if (err && err.name === 'OperationError') { ls.del(SK); document.getElementById('msg').textContent = '番号が新しくなりました。LINEでお知らせした今月の番号を入れてください'; } }).finally(restore);
   } else restore();
 }
 </script>
