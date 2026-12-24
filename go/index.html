@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="data:,">
 <meta name="robots" content="noindex">
-<title>アプリでひらく | TERACO.LABO</title>
+<title>アプリでひらく | TERACOLABO</title>
 <!--
   LINEのリッチメニューから、スマホに入っているアプリ（YouTube・Gemini）を直接ひらくための中継ページ（2026-10-20）
   使い方: go/?app=youtube ／ go/?app=ai
@@ -81,7 +81,7 @@
   var ext = function (u) { return u + (u.indexOf('?') < 0 ? '?' : '&') + 'openExternalBrowser=1'; };
   var appUrl = (isAndroid && USE_INTENT) ? intentUrl(a.web, a.androidPkg) : a.external ? ext(a.web) : a.web;
 
-  document.title = a.title + ' | TERACO.LABO';
+  document.title = a.title + ' | TERACOLABO';
   document.getElementById('title').textContent = a.title;
   document.documentElement.style.setProperty('--main', a.color);
   var btn = document.getElementById('open');
